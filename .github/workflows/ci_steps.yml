@@ -240,7 +240,11 @@ jobs:
               TARGET="${ARCH}-apple-darwin"
               ;;
             Windows)
-              TARGET="x86_64-pc-windows-msvc"
+              if [[ "$RUNNER_ARCH" == "ARM64" ]]; then
+                TARGET="aarch64-pc-windows-msvc"
+              else
+                TARGET="x86_64-pc-windows-msvc"
+              fi
               ;;
             *)
               echo "::error::Unsupported RUNNER_OS for sccache: $RUNNER_OS"
