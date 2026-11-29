@@ -103,9 +103,13 @@ jobs:
         id: test
         # A failing or timed-out test should not discard the coverage the
         # other tests produced; the report is generated and uploaded
-        # regardless, and the run is marked failed at the end.
+        # regardless, and the run is marked failed at the end. The step
+        # timeout is shorter than the job's so that a slow run is cut off
+        # here, leaving time for the report; a job timeout would cancel
+        # the remaining steps and discard everything.
         continue-on-error: true
-        run: ctest --test-dir build --output-on-failure
+        timeout-minutes: 100
+        run: ctest --test-dir build --output-on-failure -j "$(nproc)"
 
       - name: Generate report
         run: cmake --build build --target coverage-report
