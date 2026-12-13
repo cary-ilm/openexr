@@ -221,3 +221,5 @@ share/man/man1/exrmetrics.1
 share/man/man1/exrmultipart.1
 share/man/man1/exrmultiview.1
 share/man/man1/exrstdattr.1
+${PYTHON_PLATLIB}/Imath.py
+${PYTHON_PLATLIB}/OpenEXR${PYTHON_EXT_SUFFIX}

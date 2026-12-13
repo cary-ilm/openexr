@@ -1,0 +1,9 @@
+# Build and test dependencies for the Python bindings in the CI jobs
+# that set "python: ON". See ci_steps.yml.
+#
+# Regenerate python.txt with:
+#   uv pip compile --generate-hashes --universal --python-version 3.11 \
+#     share/ci/requirements/python.in -o share/ci/requirements/python.txt
+numpy==2.4.6
+pybind11==3.1.0
+pytest==9.2.0

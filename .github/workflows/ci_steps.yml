@@ -48,6 +48,9 @@ on:
         type: string
       OPENEXR_BUILD_TOOLS:
         type: string
+      python:
+        type: string
+        default: 'OFF'
       OPENEXR_FORCE_INTERNAL_IMATH:
         type: string
       # Every external dependency below is pinned by a SHA: the actual
@@ -383,6 +386,15 @@ jobs:
           echo "OPENEXR_PATH=$OPENEXR_PATH:$PROGRAM_FILES/openjph/bin:$PROGRAM_FILES/openjph/lib" >> "$GITHUB_ENV"
         shell: bash
 
+      - name: Install Python dependencies
+        # The Python bindings need pybind11, and the tests numpy and
+        # pytest. They are installed into a venv from the hash-pinned
+        # share/ci/requirements/python.txt; the script exports where
+        # cmake finds them. The container's python3 supplies the headers.
+        if: inputs.python == 'ON'
+        run: share/ci/scripts/install_python_deps.sh
+        shell: bash
+
       - name: Install help2man
         # TODO: this could go in the ASWF Linux docker
         # container. Also, it doesn't currently work for Windows, so
@@ -416,6 +428,11 @@ jobs:
           cmake_args+=("-DBUILD_TESTING=${{ inputs.BUILD_TESTING }}")
           cmake_args+=("-DOPENEXR_RUN_FUZZ_TESTS=OFF")
           cmake_args+=("-DCMAKE_VERBOSE_MAKEFILE=ON")
+          if [ "${{ inputs.python }}" == "ON" ]; then
+            cmake_args+=("-DOPENEXR_BUILD_PYTHON=ON")
+            cmake_args+=("-DPython3_EXECUTABLE=$Python3_EXECUTABLE")
+            cmake_args+=("-Dpybind11_DIR=$pybind11_DIR")
+          fi
           if [ "${{ inputs.msystem }}" == "" ]; then
             cmake_args+=("-DCMAKE_C_COMPILER_LAUNCHER=sccache")
             cmake_args+=("-DCMAKE_CXX_COMPILER_LAUNCHER=sccache")

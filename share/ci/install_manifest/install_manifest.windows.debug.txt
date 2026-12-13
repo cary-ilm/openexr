@@ -199,3 +199,5 @@ share/doc/OpenEXR/examples/rgbaInterfaceExamples.cpp
 share/doc/OpenEXR/examples/rgbaInterfaceExamples.h
 share/doc/OpenEXR/examples/rgbaInterfaceTiledExamples.cpp
 share/doc/OpenEXR/examples/rgbaInterfaceTiledExamples.h
+${PYTHON_PLATLIB}/Imath.py
+${PYTHON_PLATLIB}/OpenEXR${PYTHON_EXT_SUFFIX}
