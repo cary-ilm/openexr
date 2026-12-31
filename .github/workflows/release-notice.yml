@@ -62,7 +62,19 @@ jobs:
         delimiter="EOF_$(date +%s)_$RANDOM"
         {
           echo "notes<<$delimiter"
-          printf '%s\n' "$RELEASE_BODY" | sed -n '/^#\{1,\}[[:space:]]*Contributors[[:space:]]*$/q;p'
+          # Transform constructs Slack's Markdown conversion mishandles.
+          #  - backtick inline-code spans: their wrapped text is silently
+          #    dropped instead of being rendered as code, so drop the
+          #    backticks and keep the plain text.
+          #  - "> [!WARNING]" alert blocks: Slack has no equivalent, and
+          #    only quotes the "[!WARNING]" marker line while flattening
+          #    the rest of the blockquote into an unquoted paragraph, so
+          #    turn the marker into bold text and drop the leading "> "
+          #    from the rest of the block.
+          printf '%s\n' "$RELEASE_BODY" \
+            | sed -n '/^#\{1,\}[[:space:]]*Contributors[[:space:]]*$/q;p' \
+            | tr -d '`' \
+            | sed -E 's/^> \[!WARNING\]$/**⚠️ WARNING:**/; s/^> //'
           echo "$delimiter"
         } >> "$GITHUB_OUTPUT"
 
